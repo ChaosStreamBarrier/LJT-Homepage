@@ -1,0 +1,36 @@
+name: Verify rendered content
+
+on:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.1'
+          bundler-cache: true
+      - name: Build with Jekyll
+        run: bundle exec jekyll build
+      - name: Verify About page
+        run: |
+          grep -q "Junteng Liu" _site/index.html
+          grep -q "Academic Background" _site/index.html
+          grep -q "Research Experience" _site/index.html
+          grep -q "Publications" _site/index.html
+          grep -q "Skills" _site/index.html
+          grep -q "Contact Information" _site/index.html
+          grep -q "SynLogic" _site/index.html
+          grep -q "jliugi@connect.ust.hk" _site/index.html
+      - name: Verify Publications page
+        run: |
+          grep -q "SynLogic" _site/publications/index.html
+          grep -q "On the Perception Bottleneck of VLMs for Chart Understanding" _site/publications/index.html
+          grep -q "On the Universal Truthfulness Hyperplane Inside LLMs" _site/publications/index.html
+          grep -q "In-Context Sharpness as Alerts" _site/publications/index.html
+          grep -q "C-Eval" _site/publications/index.html
+          grep -q "Composing Parameter-Efficient Modules" _site/publications/index.html
